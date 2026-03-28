@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi'aawaa Bakery & Coffee Cart | East African-Inspired · Minneapolis, MN</title>
+  <meta name="description" content="Mi'aawaa Bakery & Coffee Cart — East African-inspired mobile bakery and specialty coffee in Minneapolis. Handcrafted lattes, baked goods, and catering for events. 'Mi'aawaa' means sweet in Oromo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blush:     #E8A0B4;
+      --blush-dk:  #D4829A;
+      --honey:     #D4A04A;
+      --honey-lt:  #E8C070;
+      --espresso:  #3A2418;
+      --mocha:     #5C3D28;
+      --cream:     #FDF8F3;
+      --warm:      #F5EDE4;
+      --white:     #FFFFFF;
+      --mid:       #9A8E82;
+      --rose:      #F0D0D8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--cream);
+      color: var(--espresso);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 68px;
+      background: rgba(58,36,24,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(232,160,180,0.25);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--blush); font-style: italic; }
+
+    .nav-links {
+      display: flex;
+      gap: 1.75rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--blush); }
+
+    .nav-cta {
+      background: var(--blush) !important;
+      color: var(--espresso) !important;
+      padding: 0.5rem 1.25rem;
+      border-radius: 30px;
+      font-weight: 700 !important;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--honey) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 5% 80px;
+      background: var(--espresso);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 30% 40%, rgba(232,160,180,0.15) 0%, transparent 45%),
+        radial-gradient(circle at 70% 60%, rgba(212,160,74,0.1) 0%, transparent 45%),
+        radial-gradient(circle at 50% 80%, rgba(232,160,180,0.08) 0%, transparent 40%);
+    }
+
+    /* Floating dots */
+    .hero-dot {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.08;
+    }
+
+    .dot-1 { width: 200px; height: 200px; background: var(--blush); top: 10%; left: 5%; animation: float-a 10s ease-in-out infinite; }
+    .dot-2 { width: 150px; height: 150px; background: var(--honey); bottom: 20%; right: 8%; animation: float-b 12s ease-in-out infinite; }
+    .dot-3 { width: 100px; height: 100px; background: var(--blush); top: 60%; left: 20%; animation: float-a 8s ease-in-out infinite reverse; }
+
+    @keyframes float-a {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(15px, -20px); }
+    }
+    @keyframes float-b {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(-10px, 15px); }
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 640px;
+    }
+
+    .hero-meaning {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.85rem;
+      font-style: italic;
+      color: var(--honey);
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 9vw, 6.5rem);
+      font-weight: 700;
+      line-height: 0.95;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero h1 .blush { color: var(--blush); }
+
+    .hero-tagline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      font-style: italic;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 2rem;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.6);
+      max-width: 460px;
+      margin: 0 auto 2.5rem;
+      font-weight: 300;
+      line-height: 1.85;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .btn-blush {
+      display: inline-block;
+      background: var(--blush);
+      color: var(--espresso);
+      padding: 1rem 2.25rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-blush:hover { background: var(--honey); transform: translateY(-1px); }
+
+    .btn-ghost {
+      display: inline-block;
+      border: 2px solid rgba(255,255,255,0.25);
+      color: var(--white);
+      padding: 1rem 2.25rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-ghost:hover { border-color: var(--blush); color: var(--blush); }
+
+    .hero-badges {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .hero-badge {
+      background: rgba(232,160,180,0.1);
+      border: 1px solid rgba(232,160,180,0.25);
+      border-radius: 30px;
+      padding: 0.4rem 1.15rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blush);
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 6rem 5%; }
+
+    .label {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--blush-dk);
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+    }
+
+    .title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 1.25rem;
+    }
+
+    .sub {
+      font-size: 0.95rem;
+      color: var(--mid);
+      font-weight: 300;
+      line-height: 1.85;
+      max-width: 520px;
+    }
+
+    /* ── MENU ── */
+    .menu { background: var(--white); }
+
+    .menu-header { text-align: center; margin-bottom: 3.5rem; }
+    .menu-header .sub { margin: 1rem auto 0; }
+
+    .menu-sections {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .menu-section {
+      background: var(--cream);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      border: 1px solid rgba(232,160,180,0.15);
+    }
+
+    .menu-section-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+
+    .menu-section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--espresso);
+      margin-bottom: 0.35rem;
+    }
+
+    .menu-section-sub {
+      font-size: 0.78rem;
+      color: var(--mid);
+      font-style: italic;
+      margin-bottom: 1.5rem;
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid rgba(58,36,24,0.06);
+    }
+
+    .menu-item:last-child { border-bottom: none; }
+
+    .menu-item-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--espresso);
+    }
+
+    .menu-item-desc {
+      font-size: 0.75rem;
+      color: var(--mid);
+      font-weight: 300;
+      margin-top: 0.1rem;
+    }
+
+    /* ── STORY ── */
+    .story {
+      background: var(--espresso);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .story-visual {
+      position: relative;
+    }
+
+    .story-img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      background:
+        linear-gradient(135deg, rgba(232,160,180,0.4), rgba(212,160,74,0.3)),
+        url('https://images.pexels.com/photos/6205791/pexels-photo-6205791.jpeg?auto=compress&cs=tinysrgb&w=700&h=900&fit=crop') center/cover no-repeat;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .story-badge {
+      position: absolute;
+      bottom: -1rem;
+      right: -1rem;
+      background: var(--blush);
+      border-radius: 50%;
+      width: 110px; height: 110px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 3px solid var(--espresso);
+    }
+
+    .story-badge-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.8rem;
+      font-style: italic;
+      color: var(--espresso);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .story .label { color: var(--honey); }
+    .story .title { color: var(--white); }
+
+    .story-body {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.55);
+      font-weight: 300;
+      line-height: 1.85;
+      margin-bottom: 1rem;
+    }
+
+    .story-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--blush);
+      margin: 1.5rem 0;
+      padding-left: 1.25rem;
+      border-left: 3px solid var(--honey);
+      line-height: 1.6;
+    }
+
+    .story-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 2rem;
+    }
+
+    .story-tag {
+      background: rgba(232,160,180,0.12);
+      border: 1px solid rgba(232,160,180,0.25);
+      color: var(--blush);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      border-radius: 30px;
+    }
+
+    /* ── BOOK US ── */
+    .booking {
+      background: var(--warm);
+      text-align: center;
+    }
+
+    .booking .sub { margin: 1rem auto 3rem; }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      max-width: 900px;
+      margin: 0 auto 3rem;
+    }
+
+    .booking-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      border: 1px solid rgba(232,160,180,0.15);
+      text-align: center;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .booking-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--blush);
+    }
+
+    .booking-card-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+
+    .booking-card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--espresso);
+      margin-bottom: 0.5rem;
+    }
+
+    .booking-card-desc {
+      font-size: 0.82rem;
+      color: var(--mid);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* ── FIND US ── */
+    .find {
+      background: var(--blush);
+      text-align: center;
+      padding: 5rem 5%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .find::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(255,255,255,0.15) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(58,36,24,0.06) 0%, transparent 40%);
+    }
+
+    .find > * { position: relative; z-index: 1; }
+    .find .label { color: var(--espresso); }
+    .find .title { color: var(--espresso); }
+
+    .find-body {
+      font-size: 1rem;
+      color: rgba(58,36,24,0.7);
+      max-width: 480px;
+      margin: 0 auto 2.5rem;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--white);
+      border-radius: 30px;
+      padding: 0.85rem 1.75rem;
+      color: var(--espresso);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(58,36,24,0.1);
+    }
+
+    .social-btn .emoji { font-size: 1.2rem; }
+
+    /* ── CONTACT ── */
+    .contact {
+      background: var(--cream);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-top: 1.5rem;
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 0.9rem 1.1rem;
+      background: var(--white);
+      border: 2px solid rgba(232,160,180,0.2);
+      border-radius: 12px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.88rem;
+      color: var(--espresso);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, textarea:focus, select:focus { border-color: var(--blush); }
+    textarea { resize: vertical; min-height: 100px; }
+
+    .submit-btn {
+      background: var(--blush);
+      color: var(--espresso);
+      border: none;
+      padding: 1rem 2rem;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background 0.2s;
+      width: 100%;
+    }
+
+    .submit-btn:hover { background: var(--honey); }
+
+    .contact-info { margin-top: 1.5rem; }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.92rem;
+    }
+
+    .contact-icon {
+      width: 44px; height: 44px;
+      background: var(--rose);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-item a { color: var(--blush-dk); text-decoration: none; font-weight: 600; }
+    .contact-item a:hover { text-decoration: underline; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--espresso);
+      padding: 3rem 5%;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--white);
+      display: block;
+      margin-bottom: 0.5rem;
+      text-decoration: none;
+    }
+
+    .footer-logo span { color: var(--blush); font-style: italic; }
+
+    .footer-desc {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.3);
+      line-height: 1.7;
+      max-width: 260px;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .fsoc {
+      width: 36px; height: 36px;
+      border: 2px solid rgba(255,255,255,0.12);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      font-size: 0.8rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .fsoc:hover { border-color: var(--blush); color: var(--blush); }
+
+    .footer-col h4 {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--blush);
+      margin-bottom: 1rem;
+    }
+
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 0.5rem; }
+    .footer-col a {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.35);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover { color: var(--white); }
+
+    .footer-bottom {
+      background: #2A1810;
+      padding: 1.25rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.18);
+    }
+
+    .footer-bottom a { color: var(--blush); text-decoration: none; }
+
+    /* ── MOBILE ── */
+    @media (max-width: 960px) {
+      .menu-sections { grid-template-columns: 1fr; }
+      .story { grid-template-columns: 1fr; gap: 3rem; }
+      .booking-grid { grid-template-columns: 1fr; }
+      .contact { grid-template-columns: 1fr; gap: 3rem; }
+      footer { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      section { padding: 4rem 4%; }
+      footer { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Mi'aawaa <span>Bakery</span></a>
+    <ul class="nav-links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="#booking">Book Us</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#booking" class="nav-cta">Book for Your Event</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-dot dot-1"></div>
+    <div class="hero-dot dot-2"></div>
+    <div class="hero-dot dot-3"></div>
+
+    <div class="hero-inner">
+      <p class="hero-meaning">"mi'aawaa" means sweet in Oromo</p>
+      <h1>Mi'aawaa<br /><span class="blush">Bakery.</span></h1>
+      <p class="hero-tagline">East African-Inspired Bakes & Specialty Coffee</p>
+      <p class="hero-desc">Handcrafted lattes and baked goods inspired by East African flavors — from a mobile cart rolling through Minneapolis farmers markets, community events, and your next celebration.</p>
+      <div class="hero-actions">
+        <a href="#booking" class="btn-blush">Book Us for Your Event</a>
+        <a href="#menu" class="btn-ghost">See the Menu</a>
+      </div>
+      <div class="hero-badges">
+        <div class="hero-badge">Women-Owned</div>
+        <div class="hero-badge">East African-Inspired</div>
+        <div class="hero-badge">Minneapolis, MN</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu" id="menu">
+    <div class="menu-header">
+      <p class="label">What We're Serving</p>
+      <h2 class="title">The Menu</h2>
+      <p class="sub">Our menu rotates with the seasons — always handcrafted, always inspired by the flavors we grew up with. Here's a taste of what we bring to the cart.</p>
+    </div>
+    <div class="menu-sections">
+      <div class="menu-section">
+        <div class="menu-section-icon">☕</div>
+        <div class="menu-section-title">Specialty Lattes</div>
+        <div class="menu-section-sub">Handcrafted, seasonal, always changing</div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Spanish Latte</div>
+            <div class="menu-item-desc">Espresso with sweetened condensed milk</div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Brown Sugar Cinnamon Latte</div>
+            <div class="menu-item-desc">Warm, toasty, perfect for Minnesota</div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Honey Date Latte</div>
+            <div class="menu-item-desc">Sweet dates + raw honey + espresso</div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Carrot Cake Latte</div>
+            <div class="menu-item-desc">Spiced, creamy, tastes like dessert</div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Blueberry Shortcake Latte</div>
+            <div class="menu-item-desc">Fruity, sweet, one of our most loved</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-section">
+        <div class="menu-section-icon">🍪</div>
+        <div class="menu-section-title">Baked Goods</div>
+        <div class="menu-section-sub">Small batch, made with love</div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Ginger & Orange Cookies</div>
+            <div class="menu-item-desc">Warm spice meets bright citrus</div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Vanilla Chai Cookies</div>
+            <div class="menu-item-desc">Soft, spiced, East African chai-inspired</div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Savory Berbere Cookies</div>
+            <div class="menu-item-desc">Bold Ethiopian spice blend in a cookie</div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">+ Seasonal Specials</div>
+            <div class="menu-item-desc">Follow us on Instagram for what's new</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="story" id="story">
+    <div class="story-visual">
+      <div class="story-img"></div>
+      <div class="story-badge">
+        <div class="story-badge-text">"Sweet"<br />in Oromo</div>
+      </div>
+    </div>
+    <div>
+      <p class="label">Our Story</p>
+      <h2 class="title" style="color:var(--white);">Something Sweet,<br />From Where We Come From.</h2>
+      <p class="story-body">
+        Mi'aawaa Bakery & Coffee Cart was launched in spring 2025 by sisters <strong style="color:var(--blush);">Chaltu</strong> and <strong style="color:var(--blush);">Darartu Hassan</strong>. The name "mi'aawaa" means "sweet" in Oromo — the language of their heritage.
+      </p>
+      <p class="story-body">
+        What started as a love for baking and sharing flavors from East Africa has grown into a mobile bakery and coffee cart that pops up at farmers markets, community events, and private celebrations across Minneapolis.
+      </p>
+      <p class="story-body">
+        Every latte is handcrafted. Every cookie is small-batch. Every flavor tells a story — from the berbere spice of Ethiopia to the honey dates of their grandmother's kitchen.
+      </p>
+      <blockquote class="story-quote">"We wanted to share the flavors we grew up with — and make something sweet for Minneapolis."</blockquote>
+      <div class="story-tags">
+        <span class="story-tag">Oromo Heritage</span>
+        <span class="story-tag">East African-Inspired</span>
+        <span class="story-tag">Women-Owned</span>
+        <span class="story-tag">Small Batch</span>
+        <span class="story-tag">Minneapolis, MN</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOK US -->
+  <section class="booking" id="booking">
+    <p class="label">Bring Us to You</p>
+    <h2 class="title">Book the Cart</h2>
+    <p class="sub" style="margin: 1rem auto 3rem;">We bring Mi'aawaa to your event — handcrafted lattes and baked goods served fresh from our mobile cart. Perfect for any gathering.</p>
+    <div class="booking-grid">
+      <div class="booking-card">
+        <div class="booking-card-icon">🎉</div>
+        <div class="booking-card-name">Private Events</div>
+        <div class="booking-card-desc">Birthday parties, graduation celebrations, baby showers, engagement parties — we set up and serve your guests.</div>
+      </div>
+      <div class="booking-card">
+        <div class="booking-card-icon">🏢</div>
+        <div class="booking-card-name">Corporate & Office</div>
+        <div class="booking-card-desc">Team appreciation days, office events, wellness days — specialty coffee and treats for your crew.</div>
+      </div>
+      <div class="booking-card">
+        <div class="booking-card-icon">🎪</div>
+        <div class="booking-card-name">Markets & Festivals</div>
+        <div class="booking-card-desc">Farmers markets, community festivals, pop-up events — find us rolling through Minneapolis all season.</div>
+      </div>
+    </div>
+    <a href="#contact" class="btn-blush">Request a Booking</a>
+  </section>
+
+  <!-- FIND US -->
+  <section class="find">
+    <p class="label">Follow the Cart</p>
+    <h2 class="title">Where to Find Us</h2>
+    <p class="find-body">We're mobile — so the best way to know where we'll be is to follow us on Instagram and TikTok. We post our schedule, locations, and seasonal menu drops there.</p>
+    <div class="social-links">
+      <a href="https://www.instagram.com/miaawaabakery/" target="_blank" class="social-btn"><span class="emoji">📸</span> @miaawaabakery</a>
+      <a href="https://www.tiktok.com/@miaawaa.bakery" target="_blank" class="social-btn"><span class="emoji">🎵</span> @miaawaa.bakery</a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div>
+      <p class="label">Get In Touch</p>
+      <h2 class="title">Book Us.<br />Ask a Question.<br />Say Hi.</h2>
+      <p class="sub">Want the cart at your event? Curious about the menu? Just want to tell us your Honey Date Latte was incredible? We'd love to hear from you.</p>
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <span>Minneapolis, MN<br /><small style="color:var(--mid);">Mobile — check socials for schedule</small></span>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📸</div>
+          <a href="https://www.instagram.com/miaawaabakery/" target="_blank">@miaawaabakery</a>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🎵</div>
+          <a href="https://www.tiktok.com/@miaawaa.bakery" target="_blank">@miaawaa.bakery</a>
+        </div>
+      </div>
+    </div>
+    <div>
+      <form class="contact-form" onsubmit="return false;">
+        <div class="form-row">
+          <input type="text" placeholder="First Name" />
+          <input type="text" placeholder="Last Name" />
+        </div>
+        <input type="email" placeholder="Email" />
+        <input type="tel" placeholder="Phone" />
+        <select>
+          <option value="" disabled selected>What can we help with?</option>
+          <option>Book for Private Event</option>
+          <option>Book for Corporate Event</option>
+          <option>Market / Festival Inquiry</option>
+          <option>Catering Question</option>
+          <option>General Question</option>
+          <option>Just Saying Hi!</option>
+        </select>
+        <textarea placeholder="Tell us about your event or drop us a note..."></textarea>
+        <button type="submit" class="submit-btn">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">
+      <a href="#" class="footer-logo">Mi'aawaa <span>Bakery</span></a>
+      <p class="footer-desc">East African-inspired mobile bakery & coffee cart in Minneapolis, MN. Handcrafted specialty lattes and small-batch baked goods. Women-owned. "Mi'aawaa" means sweet in Oromo.</p>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/miaawaabakery/" target="_blank" class="fsoc">ig</a>
+        <a href="https://www.tiktok.com/@miaawaa.bakery" target="_blank" class="fsoc">tt</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Menu</h4>
+      <ul>
+        <li><a href="#menu">Specialty Lattes</a></li>
+        <li><a href="#menu">Baked Goods</a></li>
+        <li><a href="#menu">Seasonal Specials</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#booking">Book the Cart</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="https://www.instagram.com/miaawaabakery/" target="_blank">Instagram</a></li>
+      </ul>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    <span>&copy; 2026 Mi'aawaa Bakery & Coffee Cart &middot; Minneapolis, MN</span>
+    <a href="https://www.instagram.com/miaawaabakery/" target="_blank">@miaawaabakery</a>
+  </div>
+
+</body>
+</html>
